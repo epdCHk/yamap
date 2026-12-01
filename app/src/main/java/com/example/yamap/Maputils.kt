@@ -21,7 +21,11 @@ fun findAddress(context: Context, query: String): Point? {
     return null
 }
 
-fun updateMap(mapView: MapView?, points: List<Point>): String {
+fun updateMap(mapView: MapView?, points: MutableList<Point>): String {
+    if (points.size > 3) {
+        points.removeAt(0)
+    }
+
     val mapObjects = mapView?.mapWindow?.map?.mapObjects ?: return "Расстояние: 0 м"
     mapObjects.clear()
 
@@ -33,15 +37,25 @@ fun updateMap(mapView: MapView?, points: List<Point>): String {
         }
     }
 
-    if (points.size >= 2) {
-        val p1 = points[points.size - 2]
-        val p2 = points[points.size - 1]
+    if (points.size == 3) {
+        val p1 = points[0]
+        val p2 = points[1]
+        val p3 = points[2]
 
         mapObjects.addPolyline(Polyline(listOf(p1, p2)))
+        mapObjects.addPolyline(Polyline(listOf(p2, p3)))
+        mapObjects.addPolyline(Polyline(listOf(p1, p3)))
 
         val results = FloatArray(1)
         Location.distanceBetween(p1.latitude, p1.longitude, p2.latitude, p2.longitude, results)
-        return "Расстояние: ${results[0].toInt()} м"
+        val d1 = results[0].toInt()
+        Location.distanceBetween(p2.latitude, p2.longitude, p3.latitude, p3.longitude, results)
+        val d2 = results[0].toInt()
+        Location.distanceBetween(p1.latitude, p1.longitude, p3.latitude, p3.longitude, results)
+        val d3 = results[0].toInt()
+
+        val total = d1 + d2 + d3
+        return "Расстояние: $total м ($d1 + $d2 + $d3)"
     }
 
     return "Расстояние: 0 м"
