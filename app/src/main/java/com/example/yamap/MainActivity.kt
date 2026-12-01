@@ -12,7 +12,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (!isMapKitInitialized) {
-            MapKitFactory.setApiKey("6d82316e-7ec1-4a7e-9145-d994f7d3a591")
+            MapKitFactory.setApiKey("ВСТАВЬТЕ СВОЙ API")
             MapKitFactory.initialize(this)
             isMapKitInitialized = true
         }
