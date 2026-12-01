@@ -91,7 +91,7 @@ fun MapScreen() {
         AndroidView(
             factory = { ctx ->
                 MapView(ctx).apply {
-                    mapWindow.map.move(CameraPosition(Point(58.1408, 52.6742), 12f, 0f, 0f))
+                    mapWindow.map.move(CameraPosition(Point(58.1488, 52.6742), 12f, 0f, 0f))
                     mapWindow.map.addInputListener(tapListener)
                     onStart()
                     mapView.value = this
